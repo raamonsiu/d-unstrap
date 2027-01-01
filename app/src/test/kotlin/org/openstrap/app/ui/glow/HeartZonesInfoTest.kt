@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -51,10 +52,18 @@ class HeartZonesInfoTest {
         open(MaxHeartRate(187, MaxHeartRate.Source.Age))
         compose.onNodeWithText("How zones work").assertDoesNotExist()
         tapInfo()
-        compose.onNodeWithText("The usual ones start at 50, 60, 70, 80 and 90% of it.", substring = true).assertExists()
-        compose.onNodeWithText("208 − 0.7 × age".replace(' ', NO_BREAK), substring = true).assertExists()
-        compose.onNodeWithText("taken from the strap until you add your age", substring = true).assertExists()
-        compose.onNodeWithText("the max heart rate the strap gives", substring = true).assertExists()
+        compose.onNodeWithText("the usual ones start at 50, 60, 70, 80 and 90% of it.", substring = true).assertExists()
+        compose.onNodeWithText("such as Karvonen's, which also counts in your resting heart rate", substring = true).assertExists()
+        compose.onNodeWithText("with Tanaka's formula, $FORMULA.", substring = true).assertExists()
+        compose.onNodeWithText("Until you add your age, it's taken from the strap.", substring = true).assertExists()
+        compose.onNodeWithText("not the highest you reached in the workout", substring = true).assertExists()
+    }
+
+    @Test fun `only the formula stands out from the words around it`() {
+        open(MaxHeartRate(187, MaxHeartRate.Source.Age))
+        tapInfo()
+        val text = compose.onNodeWithText(FORMULA, substring = true).fetchSemanticsNode().config[SemanticsProperties.Text].single()
+        assertEquals(listOf(FORMULA), text.spanStyles.map { text.text.substring(it.start, it.end) })
     }
 
     @Test fun `Close puts it away`() {
@@ -83,7 +92,7 @@ class HeartZonesInfoTest {
     }
 
     private companion object {
-        /** Keeps the formula on one line. */
-        const val NO_BREAK = '\u00A0'
+        /** Its no-break spaces keep it on one line. */
+        const val FORMULA = "208\u00A0−\u00A00.7\u00A0×\u00A0age"
     }
 }

@@ -30,11 +30,12 @@
     <string name="workout_zones_save">Guardar</string>
     <string name="workout_zones_info_about">Acerca de las zonas de frecuencia cardíaca</string>
     <string name="workout_zones_info_zones_title">Cómo funcionan las zonas</string>
-    <string name="workout_zones_info_zones">Cada zona es un porcentaje de tu frecuencia cardíaca máxima. Las habituales comienzan en el %1$d, %2$d, %3$d, %4$d y %5$d%% de ella. Tu frecuencia cardíaca en reposo no interviene, así que una app que la tenga en cuenta muestra otros números.</string>
-    <string name="workout_zones_info_max">La que hayas fijado. Si no has fijado ninguna, se calcula a partir de tu edad como 208\u00A0−\u00A00,7\u00A0×\u00A0edad, o se toma de la banda hasta que añadas tu edad. Sube cuando de verdad la has superado en dos días distintos.</string>
+    <string name="workout_zones_info_zones">Aquí las zonas siguen el porcentaje de la máxima. Cada una es una parte de tu frecuencia cardíaca máxima y las habituales comienzan en el %1$d, %2$d, %3$d, %4$d y %5$d%% de ella. Hay otros métodos, como el de Karvonen, que también tiene en cuenta tu frecuencia cardíaca en reposo, así que otras apps pueden mostrar otros números.</string>
+    <string name="workout_zones_info_max">La que hayas fijado. Si no has fijado ninguna, se calcula a partir de tu edad, siguiendo la fórmula de Tanaka, %1$s. Hasta que añadas tu edad, se toma de la banda. Sube cuando de verdad la has superado en dos días distintos.</string>
+    <string name="workout_zones_info_max_formula">208\u00A0−\u00A00,7\u00A0×\u00A0edad</string>
     <string name="workout_zones_info_off">Una máxima calculada a partir de la edad puede alejarse bastante de la real. Es mejor una que hayas medido, así que fija la tuya si la conoces.</string>
     <string name="workout_zones_info_edges_title">Mover las zonas</string>
     <string name="workout_zones_info_edges">Puedes mover los límites de todas las zonas. Toca una en la lista.</string>
     <string name="workout_zones_info_strap_title">Entrenamientos que graba la banda</string>
-    <string name="workout_zones_info_strap">Su tiempo en zonas usa la frecuencia cardíaca máxima que da la banda para ese entrenamiento. Si no da ninguna, usa la tuya.</string>
+    <string name="workout_zones_info_strap">Su tiempo en zonas usa la frecuencia cardíaca máxima que la banda tiene para ti, no la más alta que alcanzaste en el entrenamiento. Si la banda no da ninguna, se usa la tuya.</string>
 </resources>
