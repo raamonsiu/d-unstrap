@@ -60,4 +60,23 @@
     <string name="workout_zones_set_note">From a test or a race you ran flat out. Your zones follow it.</string>
     <!-- The sheet's save button. -->
     <string name="workout_zones_save">Save</string>
+    <!-- The (i) on the page, read out by a screen reader: it opens the sheet that says how the zones are worked out. -->
+    <string name="workout_zones_info_about">About heart rate zones</string>
+    <!-- The info sheet: a section's title, over what a zone is. -->
+    <string name="workout_zones_info_zones_title">How zones work</string>
+    <!-- The info sheet: what a zone is. The five numbers are where zones 1 to 5 start, in percent of max heart rate. -->
+    <string name="workout_zones_info_zones">Each zone is a share of your max heart rate. The usual ones start at <xliff:g id="zone1" example="50">%1$d</xliff:g>, <xliff:g id="zone2" example="60">%2$d</xliff:g>, <xliff:g id="zone3" example="70">%3$d</xliff:g>, <xliff:g id="zone4" example="80">%4$d</xliff:g> and <xliff:g id="zone5" example="90">%5$d</xliff:g>%% of it. Your resting heart rate plays no part, so an app that counts it in shows other numbers.</string>
+    <!-- The info sheet, under "Your max heart rate": where the max comes from. The sum is a published
+         formula, kept on one line by its no-break spaces. -->
+    <string name="workout_zones_info_max">The one you set. If you haven\'t set one, it\'s worked out from your age as 208\u00A0−\u00A00.7\u00A0×\u00A0age, or taken from the strap until you add your age. It\'s raised when you\'ve really gone higher on two separate days.</string>
+    <!-- The info sheet: how far off a max worked out from age may be. -->
+    <string name="workout_zones_info_off">A max worked out from age can be well off for one person. A measured one is better, so set yours if you know it.</string>
+    <!-- The info sheet: a section's title, over how to change the zones. -->
+    <string name="workout_zones_info_edges_title">Moving the zones</string>
+    <!-- The info sheet: how to change the zones. -->
+    <string name="workout_zones_info_edges">You can move the edges of every zone. Tap one in the list.</string>
+    <!-- The info sheet: a section's title, over workouts recorded by the strap and not by the phone. -->
+    <string name="workout_zones_info_strap_title">Workouts the strap records</string>
+    <!-- The info sheet: workouts recorded by the strap use the max heart rate the strap gives with them. -->
+    <string name="workout_zones_info_strap">Their time in zones uses the max heart rate the strap gives for that workout. If it gives none, yours is used.</string>
 </resources>

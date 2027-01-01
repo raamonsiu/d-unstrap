@@ -37,8 +37,10 @@ import org.openstrap.app.R
 import org.openstrap.app.data.HeartZones
 import org.openstrap.app.data.MaxHeartRate
 import org.openstrap.app.data.Workouts
+import org.openstrap.app.ui.dashboard.Info
 import org.openstrap.app.ui.theme.AppIcons
 import org.openstrap.app.ui.theme.Ink
+import org.openstrap.app.ui.theme.MetricColors
 import org.openstrap.app.ui.workout.HeartZonesCopy
 import org.openstrap.app.ui.workout.ZONE_COLORS
 import org.openstrap.app.ui.workout.ZONE_NAMES
@@ -47,7 +49,8 @@ import org.openstrap.app.ui.workout.ZONE_NAMES
  * Heart rate zones (board SettingsHeartZones), from Ready's Your zones and the You page: your max heart rate as the
  * hero, lit in heart red from the left, with where it comes from and Set it myself; then the five zones as a plain
  * list with their heart rates. One set for every sport. A zone opens a sheet to move its edges; [onZones] stores the
- * zones and [onMax] your own max (null learns it again). [max] is null until it's worked out.
+ * zones and [onMax] your own max (null learns it again). [max] is null until it's worked out. The (i) says how the
+ * zones and the max are worked out.
  */
 @Composable
 fun HeartZonesScreen(
@@ -61,8 +64,13 @@ fun HeartZonesScreen(
     BackHandler(onBack = onBack)
     var editing by rememberSaveable { mutableStateOf<Int?>(null) }
     var settingMax by rememberSaveable { mutableStateOf(false) }
+    var info by rememberSaveable { mutableStateOf(false) }
     HaloPageList(contentPadding, variant = PageVariant.Settings) {
-        item { HaloPageHeader(HeartZonesCopy.TITLE, onBack) }
+        item {
+            HaloPageHeader(HeartZonesCopy.TITLE, onBack, trailing = {
+                InfoButton(stringResource(R.string.workout_zones_info_about), { info = true })
+            })
+        }
         // Your max and where it comes from, then the zones, then the two ways to change it (board HaloHeartZones).
         item {
             HaloCard(fill = CardFill.Rows) {
@@ -101,6 +109,25 @@ fun HeartZonesScreen(
     val zone = editing
     if (zone != null && max != null) ZoneSheet(zone, zones, max.bpm, onZones) { editing = null }
     if (settingMax && max != null) MaxSheet(max, { onMax(it); settingMax = false }) { settingMax = false }
+    if (info) HeartZonesInfo { info = false }
+}
+
+/** How the zones and your max are worked out, and which max a workout the strap recorded goes by, from the (i). */
+@Composable
+private fun HeartZonesInfo(onDismiss: () -> Unit) {
+    // The usual zones, whatever yours are now: the list under the sheet shows yours.
+    val starts = HeartZones.STANDARD.starts.map { it.toInt() }
+    val zones = stringResource(R.string.workout_zones_info_zones, starts[0], starts[1], starts[2], starts[3], starts[4])
+    InfoSheet(
+        Info(HeartZonesCopy.TITLE, "", emptyList(), "", "", ""), MetricColors.heart, null, null, onDismiss,
+        rows = listOf(
+            stringResource(R.string.workout_zones_info_zones_title) to zones,
+            HeartZonesCopy.MAX_TITLE to stringResource(R.string.workout_zones_info_max),
+            stringResource(R.string.glow_info_off) to stringResource(R.string.workout_zones_info_off),
+            stringResource(R.string.workout_zones_info_edges_title) to stringResource(R.string.workout_zones_info_edges),
+            stringResource(R.string.workout_zones_info_strap_title) to stringResource(R.string.workout_zones_info_strap),
+        ),
+    )
 }
 
 /** A zone's range under its sheet's title (board HaloZoneSheet). */
