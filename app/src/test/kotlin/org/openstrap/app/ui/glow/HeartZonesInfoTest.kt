@@ -52,11 +52,11 @@ class HeartZonesInfoTest {
         open(MaxHeartRate(187, MaxHeartRate.Source.Age))
         compose.onNodeWithText("How zones work").assertDoesNotExist()
         tapInfo()
-        compose.onNodeWithText("the usual ones start at 50, 60, 70, 80 and 90% of it.", substring = true).assertExists()
-        compose.onNodeWithText("such as Karvonen's, which also counts in your resting heart rate", substring = true).assertExists()
+        compose.onNodeWithText("The usual ones start at 50, 60, 70, 80 and 90%.", substring = true).assertExists()
+        compose.onNodeWithText("such as Karvonen's, which also counts in resting heart rate", substring = true).assertExists()
         compose.onNodeWithText("with Tanaka's formula, $FORMULA.", substring = true).assertExists()
-        compose.onNodeWithText("Until you add your age, it's taken from the strap.", substring = true).assertExists()
-        compose.onNodeWithText("not the highest you reached in the workout", substring = true).assertExists()
+        compose.onNodeWithText("it uses the max heart rate the strap has saved", substring = true).assertExists()
+        compose.onNodeWithText("its zones are worked out with the strap's max heart rate", substring = true).assertExists()
     }
 
     @Test fun `only the formula stands out from the words around it`() {
@@ -83,7 +83,7 @@ class HeartZonesInfoTest {
     @Test fun `moved zones don't change what it calls the usual ones`() {
         open(MaxHeartRate(192, MaxHeartRate.Source.Set), HeartZones.STANDARD.withStart(1, 120, 192))
         tapInfo()
-        compose.onNodeWithText("start at 50, 60, 70, 80 and 90% of it", substring = true).assertExists()
+        compose.onNodeWithText("start at 50, 60, 70, 80 and 90%.", substring = true).assertExists()
     }
 
     /** The sheet writes the formula out, so a change to it has to reach the words. */
