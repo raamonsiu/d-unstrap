@@ -176,6 +176,8 @@ internal object Architecture {
         "health" to setOf("i18n", "ble", "firmware", "zepp", "data", "presentation", "device", ROOT),
         "export" to setOf("i18n", "ble", "firmware", "zepp", "data", "presentation", "device", ROOT),
         "update" to setOf("i18n", "net", "ble", "firmware", "zepp", "data", "presentation", "device", ROOT),
+        // The platforms finished workouts can go to, each signed in to on its own.
+        "integrations" to setOf("i18n", "net", "data", ROOT),
         "widget" to setOf(
             "i18n", "ble", "firmware", "zepp", "data", "presentation", "device", "health", "export", "update", ROOT,
             "ui.glow.draw", "ui.theme",
@@ -183,12 +185,13 @@ internal object Architecture {
         // The app icon's long-press shortcuts: the person's list, the sport names, and the icons drawn for them.
         "shortcuts" to setOf("i18n", "data", "presentation", ROOT, "ui.glow.draw", "ui.theme", "ui.workout"),
         "ui" to setOf(
-            "i18n", "ble", "firmware", "zepp", "data", "presentation", "device", "health", "export", "update", "maps", ROOT, "ui",
+            "i18n", "ble", "firmware", "zepp", "data", "presentation", "device", "health", "export", "update", "maps",
+            "integrations", ROOT, "ui",
         ),
     )
 
     /** Packages with no Compose at all, in imports or in code. */
-    val NO_COMPOSE = setOf("i18n", "net", "ble", "firmware", "zepp", "data", "presentation", "device", "health", "export", "update", "maps")
+    val NO_COMPOSE = setOf("i18n", "net", "ble", "firmware", "zepp", "data", "presentation", "device", "health", "export", "update", "maps", "integrations")
 
     /**
      * The entry points a lower layer may name: to reach the container's owner, build an intent, read the build. `R`

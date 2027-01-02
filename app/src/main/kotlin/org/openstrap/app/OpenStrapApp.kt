@@ -74,8 +74,46 @@ class AppContainer(val app: Application) {
         // Health Connect's own sync writes only the recent days; one put right can be older.
         appScope.launch { strap.workoutsCorrected.collect(autoHealthConnect::workoutSaved) }
     }
+    /** Strava, signed in to with the person's own Strava app. */
+    // As [appScope]: the dispatcher is injected from here.
+    @Suppress("InjectDispatcher")
+    val strava = org.openstrap.app.integrations.strava.StravaIntegration(
+        org.openstrap.app.integrations.KeystoreVault(app, org.openstrap.app.integrations.strava.StravaIntegration.ID),
+        org.openstrap.app.integrations.strava.StravaApi(
+            org.openstrap.app.integrations.strava.StravaCalls.http("unstrap/${BuildConfig.VERSION_NAME}"),
+        ),
+        org.openstrap.app.integrations.Integrations.returnAddress(
+            app.packageName, org.openstrap.app.integrations.strava.StravaIntegration.ID,
+        ),
+        scope = appScope, io = Dispatchers.IO, now = { System.currentTimeMillis() / 1000 },
+    )
+    /** The platforms finished workouts can go to. */
+    val integrations = org.openstrap.app.integrations.Integrations(listOf(strava))
+    /** The workouts sent to them. */
+    @Suppress("InjectDispatcher")
+    val outbox = org.openstrap.app.integrations.Outbox(
+        java.io.File(app.noBackupFilesDir, "integrations/sent"), integrations,
+        read = { org.openstrap.app.integrations.FinishedWorkout.read(database.healthDao(), it) },
+        queue = { parcel, anew -> org.openstrap.app.integrations.SendWorker.enqueue(app, parcel, anew) },
+        scope = appScope, io = Dispatchers.IO,
+    )
+    /** Sends new workouts by themselves, where that is on. */
+    @Suppress("InjectDispatcher")
+    val autoSend = org.openstrap.app.integrations.AutoSend(
+        java.io.File(app.noBackupFilesDir, "integrations"), integrations, outbox,
+        ended = { from ->
+            org.openstrap.app.integrations.EndedWorkout.since(database.healthDao(), from, System.currentTimeMillis() / 1000)
+        },
+        synced = { strap.syncRecord.value.lastSuccess },
+        wake = { at -> org.openstrap.app.integrations.AutoSendWorker.enqueue(app, at, at - System.currentTimeMillis() / 1000) },
+        scope = appScope, io = Dispatchers.IO, now = { System.currentTimeMillis() / 1000 },
+    )
     val workout = org.openstrap.app.device.WorkoutSession(
-        app, database.healthDao(), settings, strap, maxHeartRates, callRinging = { phoneAlerts.callRinging }, onSaved = autoHealthConnect::workoutSaved,
+        app, database.healthDao(), settings, strap, maxHeartRates, callRinging = { phoneAlerts.callRinging },
+        onSaved = { start ->
+            autoHealthConnect.workoutSaved(start)
+            autoSend.saved(start)
+        },
         onRemoved = autoHealthConnect::workoutDiscarded,
         scope = appScope,
     )
@@ -96,7 +134,8 @@ class AppContainer(val app: Application) {
     )
     /** Save a copy, Restore and automatic backup's zip. What a restore couldn't do goes to Diagnostics. */
     val backups: org.openstrap.app.data.BackupRepository =
-        org.openstrap.app.export.CsvBackups(app, database, settings, csv, weightLog, log = { (strap as? StrapManager)?.log(it) })
+        org.openstrap.app.export.CsvBackups(app, database, settings, csv, weightLog, log = { (strap as? StrapManager)?.log(it) },
+            onRestored = { autoSend.restored() })
     /**
      * Today's steps with the strap's live counter on top: one anchor, so Today and the widgets count alike (audit A5).
      * It follows the strap's readings to know the day each came on.
@@ -171,6 +210,9 @@ class OpenStrapApp : Application(), androidx.work.Configuration.Provider {
         container.bedtimeBuzz.start(org.openstrap.app.data.Today.changes(this))
         // The app icon's long-press shortcuts: the person's own, set now and again on each change (issue #102).
         org.openstrap.app.shortcuts.AppShortcutPublisher.follow(this, container.settings, container.appScope)
+        // A workout sent without internet still goes.
+        container.outbox.start()
+        container.autoSend.start(container.strap.syncEnded)
         // The daily check for a new OpenStrap, unless it was turned off on the Updates page.
         container.updater.start()
         // Looks for the first morning of the week, for the weekly recap (workouts spec 3.4).

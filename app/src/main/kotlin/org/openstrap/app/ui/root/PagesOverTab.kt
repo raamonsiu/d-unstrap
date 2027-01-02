@@ -81,6 +81,7 @@ import org.openstrap.app.ui.device.DeviceScreen
 import org.openstrap.app.ui.device.DiagnosticsScreen
 import org.openstrap.app.ui.device.HC_STORE_FAILED
 import org.openstrap.app.ui.device.HealthConnectPage
+import org.openstrap.app.ui.device.StravaPageHost
 import org.openstrap.app.ui.device.ProfileScreen
 import org.openstrap.app.ui.device.UpdatesPage
 import org.openstrap.app.ui.device.YouPage
@@ -257,6 +258,7 @@ private fun DataPage(
     val weighIns by hooks.rootVm.weighIns.collectAsStateWithLifecycle()
     when (shown) {
         Page.HealthConnect -> HealthConnectPageHost(hooks, padding, close)
+        Page.Strava -> StravaPageHost(container.strava, container.autoSend, padding, close)
         Page.Backup -> BackupPageHost(hooks, padding, close)
         Page.Updates -> UpdatesPageHost(container, hooks.rootVm, padding, close)
         Page.DeletedSleep -> {
@@ -350,6 +352,7 @@ private fun YouPageHost(
     val log by container.strap.log.collectAsStateWithLifecycle()
     val hcAuto by deviceVm.healthConnectAuto.collectAsStateWithLifecycle()
     val hcAvailability = rememberHealthConnectAvailability()
+    val strava by container.strava.link.collectAsStateWithLifecycle()
     val backup by deviceVm.backup.collectAsStateWithLifecycle()
     val updates by container.updater.state.collectAsStateWithLifecycle()
     val updateWaiting by hooks.rootVm.updateWaiting.collectAsStateWithLifecycle()
@@ -385,6 +388,8 @@ private fun YouPageHost(
         healthConnectAuto = hcAuto,
         healthConnectAvailability = hcAvailability,
         onHealthConnect = { open(Page.HealthConnect) },
+        strava = strava,
+        onStrava = { open(Page.Strava) },
         backup = backup,
         onBackup = { open(Page.Backup) },
         deletedSleep = deletedSleep.size,

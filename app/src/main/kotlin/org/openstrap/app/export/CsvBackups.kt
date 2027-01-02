@@ -32,6 +32,8 @@ class CsvBackups(
     private val weightLog: WeightLog,
     private val log: (String) -> Unit = {},
     private val io: CoroutineDispatcher = Dispatchers.IO,
+    /** Records came back. */
+    private val onRestored: suspend () -> Unit = {},
 ) : BackupRepository {
 
     override suspend fun exportCsv(to: Uri): BackupResult = catching {
@@ -64,6 +66,7 @@ class CsvBackups(
         } ?: 0
         // The backup's calories may follow an older rule, so the next sync writes every day again.
         if (result.total > 0) {
+            onRestored()
             DailyCaloriesHistory.rewriteAll(settings)
             // And its workouts may still have a wrong heart rate.
             WorkoutHeartRateRepair.checkAll(settings)

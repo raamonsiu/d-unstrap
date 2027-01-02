@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.openstrap.app.R
+import org.openstrap.app.ui.components.FixedList
 import org.openstrap.app.ui.theme.AppIcons
 import org.openstrap.app.ui.theme.Corner
 import org.openstrap.app.ui.theme.Greys
@@ -47,6 +48,12 @@ internal fun HaloMenu(open: Boolean, onDismiss: () -> Unit, content: @Composable
 @Composable
 internal fun HaloMenuItem(
     label: Int, icon: ImageVector, enabled: Boolean = true, destructive: Boolean = false, onClick: () -> Unit,
+) = HaloMenuItem(stringResource(label), icon, enabled, destructive, onClick)
+
+/** The same with its words made already. */
+@Composable
+internal fun HaloMenuItem(
+    label: String, icon: ImageVector, enabled: Boolean = true, destructive: Boolean = false, onClick: () -> Unit,
 ) {
     val ink: Color = when {
         !enabled -> Ink.Disabled
@@ -54,7 +61,7 @@ internal fun HaloMenuItem(
         else -> Ink.Strong
     }
     DropdownMenuItem(
-        text = { Text(stringResource(label), style = GlowType.body, color = ink) },
+        text = { Text(label, style = GlowType.body, color = ink) },
         onClick = onClick, enabled = enabled,
         leadingIcon = { Icon(icon, null, Modifier.size(20.dp), tint = ink) },
         modifier = Modifier.widthIn(min = 220.dp),
@@ -63,12 +70,13 @@ internal fun HaloMenuItem(
 
 /**
  * What can be done to a workout, behind three dots in its header (board HaloSummaryMenu): Trim start and end when it has
- * a trimmer ([onTrim]), then Delete workout, which asks first; [deleteNote] says what deleting it does. [onShare] puts
- * Share beside the dots, on a past workout.
+ * a trimmer ([onTrim]), a row to send it to each platform it never went to ([sendTo]), then Delete workout, which asks
+ * first; [deleteNote] says what deleting it does. [onShare] puts Share beside the dots, on a past workout.
  */
 @Composable
 internal fun WorkoutMenu(
     deleteNote: String, onDelete: () -> Unit, onTrim: (() -> Unit)? = null, onShare: (() -> Unit)? = null,
+    sendTo: FixedList<SendTarget> = FixedList(),
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
@@ -83,6 +91,12 @@ internal fun WorkoutMenu(
             HaloMenu(open, { open = false }) {
                 if (onTrim != null) {
                     HaloMenuItem(R.string.glow_workout_trim_title, AppIcons.Scissors) { open = false; onTrim() }
+                }
+                sendTo.filter { it.sending == null }.forEach { target ->
+                    HaloMenuItem(stringResource(R.string.send_to, stringResource(target.title)), AppIcons.UploadSimple) {
+                        open = false
+                        target.onSend()
+                    }
                 }
                 HaloMenuItem(R.string.glow_workout_delete, AppIcons.Trash, destructive = true) {
                     open = false

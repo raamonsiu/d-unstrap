@@ -117,6 +117,21 @@
             </intent-filter>
         </activity>
 
+        <!-- Where a platform's sign-in page (Strava) comes back to. The scheme is the app's own id, so a test app beside
+             the real one gets only its own. -->
+        <activity
+            android:name=".integrations.SignInReturnActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${applicationId}" android:host="localhost" />
+            </intent-filter>
+        </activity>
+
         <!-- Health Connect permission rationale (Android 14+). -->
         <activity-alias
             android:name="ViewPermissionUsageActivity"

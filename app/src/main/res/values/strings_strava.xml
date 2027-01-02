@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Connecting Strava: its row on the You page and its page (ui/device/StravaPage.kt). Strava and unstrap are names, and
+  unstrap is lowercase even at the start of a sentence. Keep them as they are.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- The page's title and its row on the You page. Strava is a company's name, the same in every language. -->
+    <string name="strava_title">Strava</string>
+    <!-- The Strava row on the You page, and the state on the Strava page. -->
+    <string name="strava_connected">Connected</string>
+    <!-- The Strava row on the You page. -->
+    <string name="strava_not_connected">Not connected</string>
+    <!-- The top of the Strava page. "An app of your own" is an entry the person makes on Strava's website, which gives them two keys. -->
+    <string name="strava_intro">To send workouts to Strava, you need an app of your own there. You make it once on its website and need a Strava subscription.</string>
+    <!-- Heading of the first step. -->
+    <string name="strava_step_app">1. Make your app on Strava</string>
+    <!-- Under the first step's values to copy. -->
+    <string name="strava_step_app_note">Copy these into Strava\'s form. Anything else it asks is up to you.</string>
+    <!-- Opens Strava's website. -->
+    <string name="strava_open">Open Strava\'s website</string>
+    <!-- A small button that copies the value beside it. -->
+    <string name="strava_copy">Copy</string>
+    <!-- A field of Strava's form, named as on its English page. -->
+    <string name="strava_form_name">Application Name</string>
+    <!-- What to type there, a name for the person's own app. It can't hold the word Strava. -->
+    <string name="strava_form_name_value">My unstrap</string>
+    <!-- A field of Strava's form, named as on its English page. -->
+    <string name="strava_form_website">Website</string>
+    <!-- A field of Strava's form, named as on its English page. -->
+    <string name="strava_form_domain">Authorization Callback Domain</string>
+    <!-- Heading of the second step. The keys are the Client ID and Client Secret. -->
+    <string name="strava_step_keys">2. Bring its keys here</string>
+    <!-- One of the two keys, named as Strava names it. -->
+    <string name="strava_client_id">Client ID</string>
+    <!-- One of the two keys, named as Strava names it. -->
+    <string name="strava_client_secret">Client Secret</string>
+    <!-- Under the second step. -->
+    <string name="strava_step_keys_note">Strava will ask you to allow uploads. Your keys stay on this phone, encrypted, and aren\'t in backups.</string>
+    <!-- The button that opens Strava to allow it. -->
+    <string name="strava_connect">Connect</string>
+    <!-- The same button while it works. -->
+    <string name="strava_connecting">Connecting</string>
+    <!-- The row that says whether the account is connected. -->
+    <string name="strava_account">Strava account</string>
+    <!-- Under the connected account. "Compatible with Strava" is the wording Strava asks for. -->
+    <string name="strava_connected_note">Compatible with Strava. unstrap isn\'t made or backed by Strava.</string>
+    <!-- Under the connected account. The menu of each workout's page has Send to Strava. -->
+    <string name="strava_send_note">To send a workout, open it and use Send to Strava in its menu. Who can see it there follows your Strava settings.</string>
+    <!-- Heading of two switches, both off at first. Each sends new workouts to Strava without being asked. -->
+    <string name="strava_auto">Send automatically</string>
+    <!-- A switch under that heading: workouts the person starts in the app, or adds to it later. -->
+    <string name="strava_auto_phone">Workouts you record</string>
+    <!-- A switch under that heading: workouts the strap notices and records by itself. -->
+    <string name="strava_auto_strap">Workouts the strap finds</string>
+    <!-- Under the two switches. Strava keeps a workout as it got it, so the wait leaves time to trim it in the app. It goes as soon as the strap has synced in that time. -->
+    <string name="strava_auto_note">New workouts go to Strava 15 minutes to 3 hours after they end. Until then you can still trim them.</string>
+    <!-- The row and the button that sign out. -->
+    <string name="strava_disconnect">Disconnect</string>
+    <!-- The state of the Strava account while it signs out. -->
+    <string name="strava_disconnecting">Disconnecting</string>
+    <!-- The question before signing out. -->
+    <string name="strava_disconnect_title">Disconnect Strava?</string>
+    <!-- Under that question. -->
+    <string name="strava_disconnect_text">Your keys are deleted from this phone. What is already on Strava stays there.</string>
+    <!-- A set in a workout's description on Strava, after the exercise. Repetitions, then the weight, as "10 × 62.5 kg". -->
+    <string name="strava_set_weight"><xliff:g id="reps" example="10">%1$d</xliff:g> × <xliff:g id="weight" example="62.5">%2$s</xliff:g> kg</string>
+    <!-- The same for a set without weight, as "Pull up × 10". -->
+    <string name="strava_set_reps">× <xliff:g id="reps" example="10">%1$d</xliff:g></string>
+    <!-- A toast when no app on the phone opens web pages. -->
+    <string name="strava_no_browser">No app here can open Strava\'s website.</string>
+    <!-- A banner's title, after the person said no on Strava. -->
+    <string name="strava_denied">Not allowed on Strava</string>
+    <!-- Under it. -->
+    <string name="strava_denied_note">Connect again to allow it.</string>
+    <!-- A banner's title, after the person allowed the app but turned off uploads. -->
+    <string name="strava_no_upload">Uploads are off</string>
+    <!-- Under it. -->
+    <string name="strava_no_upload_note">Connect again and leave uploads on.</string>
+    <!-- A banner's title. -->
+    <string name="strava_wrong_keys">Strava didn\'t accept the keys</string>
+    <!-- Under it. -->
+    <string name="strava_wrong_keys_note">Check both and connect again.</string>
+    <!-- A banner's title. Strava lets a new app in for its owner only. -->
+    <string name="strava_refused">Strava refused this account</string>
+    <!-- Under it. -->
+    <string name="strava_refused_note">Use the account that made the app.</string>
+    <!-- A banner's title. -->
+    <string name="strava_offline">Couldn\'t reach Strava</string>
+    <!-- Under it. -->
+    <string name="strava_offline_note">Check your internet and connect again.</string>
+    <!-- A banner's title. -->
+    <string name="strava_failed">Couldn\'t connect</string>
+    <!-- Under it. -->
+    <string name="strava_failed_note">Try again in a while.</string>
+    <!-- A banner's title, after signing out without Strava hearing of it. -->
+    <string name="strava_still_allowed">Disconnected on this phone only</string>
+    <!-- Under it. "My Apps" is a page of Strava's settings. -->
+    <string name="strava_still_allowed_note">Remove it under My Apps on Strava too.</string>
+</resources>

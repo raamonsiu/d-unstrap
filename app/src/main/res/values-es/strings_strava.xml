@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="strava_title">Strava</string>
+    <string name="strava_connected">Conectado</string>
+    <string name="strava_not_connected">Sin conectar</string>
+    <string name="strava_intro">Para enviar entrenamientos a Strava necesitas tu propia aplicación allí. Se crea una sola vez en su web y hace falta una suscripción de Strava.</string>
+    <string name="strava_step_app">1. Crea tu aplicación en Strava</string>
+    <string name="strava_step_app_note">Copia estos datos en el formulario de Strava. Lo demás que pida, como prefieras.</string>
+    <string name="strava_open">Abrir la web de Strava</string>
+    <string name="strava_copy">Copiar</string>
+    <string name="strava_form_name">Application Name</string>
+    <string name="strava_form_name_value">Mi unstrap</string>
+    <string name="strava_form_website">Website</string>
+    <string name="strava_form_domain">Authorization Callback Domain</string>
+    <string name="strava_step_keys">2. Trae aquí sus claves</string>
+    <string name="strava_client_id">Client ID</string>
+    <string name="strava_client_secret">Client Secret</string>
+    <string name="strava_step_keys_note">Strava te pedirá permiso para subir actividades. Tus claves se quedan cifradas en este teléfono y no van en las copias de seguridad.</string>
+    <string name="strava_connect">Conectar</string>
+    <string name="strava_connecting">Conectando</string>
+    <string name="strava_account">Cuenta de Strava</string>
+    <string name="strava_connected_note">Compatible con Strava. unstrap no es de Strava ni cuenta con su respaldo.</string>
+    <string name="strava_send_note">Para enviar un entrenamiento, ábrelo y usa Enviar a Strava en su menú. Quién puede verlo allí depende de tus ajustes de Strava.</string>
+    <string name="strava_auto">Enviar automáticamente</string>
+    <string name="strava_auto_phone">Entrenamientos que grabas</string>
+    <string name="strava_auto_strap">Entrenamientos que detecta la banda</string>
+    <string name="strava_auto_note">Los entrenamientos nuevos van a Strava entre 15 minutos y 3 horas después de terminar. Hasta entonces puedes recortarlos.</string>
+    <string name="strava_disconnect">Desconectar</string>
+    <string name="strava_disconnecting">Desconectando</string>
+    <string name="strava_disconnect_title">¿Desconectar Strava?</string>
+    <string name="strava_disconnect_text">Tus claves se borran de este teléfono. Lo que ya está en Strava se queda allí.</string>
+    <string name="strava_set_weight"><xliff:g id="reps" example="10">%1$d</xliff:g> × <xliff:g id="weight" example="62.5">%2$s</xliff:g> kg</string>
+    <string name="strava_set_reps">× <xliff:g id="reps" example="10">%1$d</xliff:g></string>
+    <string name="strava_no_browser">Ninguna app de este teléfono puede abrir la web de Strava.</string>
+    <string name="strava_denied">Permiso no concedido</string>
+    <string name="strava_denied_note">Vuelve a conectar para permitirlo.</string>
+    <string name="strava_no_upload">Subidas desactivadas</string>
+    <string name="strava_no_upload_note">Vuelve a conectar y deja activadas las subidas.</string>
+    <string name="strava_wrong_keys">Strava no acepta las claves</string>
+    <string name="strava_wrong_keys_note">Revisa las dos y vuelve a conectar.</string>
+    <string name="strava_refused">Strava rechaza esta cuenta</string>
+    <string name="strava_refused_note">Usa la cuenta que creó la aplicación.</string>
+    <string name="strava_offline">No se pudo contactar con Strava</string>
+    <string name="strava_offline_note">Revisa tu conexión y vuelve a conectar.</string>
+    <string name="strava_failed">No se pudo conectar</string>
+    <string name="strava_failed_note">Inténtalo de nuevo en un rato.</string>
+    <string name="strava_still_allowed">Desconectado solo en este teléfono</string>
+    <string name="strava_still_allowed_note">Quítalo también en Mis aplicaciones, en Strava.</string>
+</resources>

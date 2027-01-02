@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sending a workout to another service (ui/glow/SendTarget.kt). The service's name is put in, Strava for now.
+  Buttons: about 20 characters.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- In the menu of a workout's page, and on a button there after it failed. It sends the workout to another service. -->
+    <string name="send_to">Send to <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
+    <!-- A button on the workout's page while a workout the person sent is on its way. It can't be pressed. -->
+    <string name="send_waiting">Sending to <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
+    <!-- Under that button. -->
+    <string name="send_waiting_note">The workout goes to <xliff:g id="platform" example="Strava">%1$s</xliff:g> as soon as it can be reached.</string>
+    <!-- A toast, once a workout the person sent is there. -->
+    <string name="send_done">Sent to <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
+    <!-- Under the button, after the service read the workout and turned it down. -->
+    <string name="send_rejected"><xliff:g id="platform" example="Strava">%1$s</xliff:g> didn\'t accept this workout.</string>
+    <!-- Under the button, after trying for hours. -->
+    <string name="send_unavailable">The workout couldn\'t be sent to <xliff:g id="platform" example="Strava">%1$s</xliff:g>. Try again later.</string>
+    <!-- Under the button, when the app is no longer connected to the service. "You" is the app's page with the settings. -->
+    <string name="send_signed_out">unstrap isn\'t connected to <xliff:g id="platform" example="Strava">%1$s</xliff:g>. Connect it again on the You page.</string>
+</resources>

@@ -121,6 +121,8 @@ fun GlowWorkoutSummaryScreen(
     celebrations: Celebrations? = null,
     /** Names a free training; blank takes the name away. */
     onName: (String) -> Unit = {},
+    /** The platforms it can still go to. */
+    sendTo: FixedList<SendTarget> = FixedList(),
 ) {
     val a = summary?.analysis
     // A workout too short to count toward the goal and the badges sets no longest-workout best either.
@@ -206,7 +208,7 @@ fun GlowWorkoutSummaryScreen(
             onTitle = if (a?.canName == true) ({ naming = true }) else null,
             titleIcon = AppIcons.PencilEdit, titleLabel = stringResource(R.string.glow_name_title),
             trailing = trim?.let { t ->
-                { WorkoutMenu(stringResource(R.string.glow_workout_delete_phone), onDelete, onTrim = t.open) }
+                { WorkoutMenu(stringResource(R.string.glow_workout_delete_phone), onDelete, onTrim = t.open, sendTo = sendTo) }
             },
         )
         if (summary == null || a == null || trim == null) {
@@ -255,6 +257,7 @@ fun GlowWorkoutSummaryScreen(
         // Mind and body has no drop card (workout-rules.md, Summary).
         if (dropShown && family != Workouts.Family.MindBody) CalmDownHero(summary, live, usualDrop) { info = true }
         WorkoutLoadCard(a, usualLoad) { loadInfo = true }
+        SendWorkout(sendTo)
     }
     if (info) InfoSheet(
         Info(stringResource(R.string.glow_summary_drop_title), SummaryCopy.DROP_MEANING, emptyList(), "", "", ""),
