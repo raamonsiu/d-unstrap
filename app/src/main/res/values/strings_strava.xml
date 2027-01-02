@@ -44,8 +44,8 @@
     <string name="strava_account">Strava account</string>
     <!-- Under the connected account. "Compatible with Strava" is the wording Strava asks for. -->
     <string name="strava_connected_note">Compatible with Strava. unstrap isn\'t made or backed by Strava.</string>
-    <!-- Under the connected account. Each workout's page has a button named Send to Strava. -->
-    <string name="strava_send_note">To send a workout, open it and use Send to Strava. Who can see it there follows your Strava settings.</string>
+    <!-- Under the connected account. The menu of each workout's page has Send to Strava. -->
+    <string name="strava_send_note">To send a workout, open it and use Send to Strava in its menu. Who can see it there follows your Strava settings.</string>
     <!-- Heading of two switches, both off at first. Each sends new workouts to Strava without being asked. -->
     <string name="strava_auto">Send automatically</string>
     <!-- A switch under that heading: workouts the person starts in the app, or adds to it later. -->

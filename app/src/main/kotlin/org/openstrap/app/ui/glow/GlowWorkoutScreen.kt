@@ -92,7 +92,7 @@ fun GlowWorkoutDetailScreen(
     onOpenDay: (() -> Unit)? = null,
     /** Names a free training; blank takes the name away. */
     onName: (String) -> Unit = {},
-    /** The platforms it can go to. */
+    /** The platforms it can still go to. */
     sendTo: FixedList<SendTarget> = FixedList(),
 ) {
     BackHandler(onBack = onBack)
@@ -124,7 +124,7 @@ fun GlowWorkoutDetailScreen(
                     (shown ?: a)?.sportName ?: stringResource(R.string.glow_workout_untitled), onBack, subtitle = day,
                     titleSuffix = (shown ?: a)?.let { workoutTags(it.workout.sportType) },
                     trailing = if (shown == null) null else {
-                        { WorkoutMenu(stringResource(R.string.glow_workout_delete_strap), onDelete) }
+                        { WorkoutMenu(stringResource(R.string.glow_workout_delete_strap), onDelete, sendTo = sendTo) }
                     },
                 )
             }
@@ -161,7 +161,7 @@ fun GlowWorkoutDetailScreen(
             val drop = WorkoutDetailCopy.dropLine(shown.recovery60, shown.recoveryIsMeaningful, usualDrop)
             val loadShown = w.trainingLoad != null || (shown.recoveryMinutes ?: 0) > 0 || drop != null
             if (loadShown) item { WorkoutLoadCard(shown, usual, drop = drop, onInfo = { info = true }) }
-            if (sendTo.isNotEmpty()) item { SendWorkout(sendTo) }
+            if (sendTo.underway().isNotEmpty()) item { SendWorkout(sendTo) }
         }
     }
     if (info && shown != null) EffectInfo(shown, usual, emptyList(), false, onDismiss = { info = false })
@@ -228,7 +228,7 @@ private fun PastSummary(
                     trailing = {
                         WorkoutMenu(
                             stringResource(R.string.glow_workout_delete_phone), onDelete,
-                            onTrim = trim.open, onShare = { sharing = true },
+                            onTrim = trim.open, onShare = { sharing = true }, sendTo = sendTo,
                         )
                     })
             }

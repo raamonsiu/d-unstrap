@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -63,13 +64,21 @@ private const val STRAVA_APPS = "https://www.strava.com/settings/api"
 private const val FORM_WEBSITE = "https://github.com/sayed0am/unstrap"
 private const val FORM_DOMAIN = "localhost"
 
+/** The custom tabs protocol (androidx.browser's CustomTabsIntent), of which this needs no more. */
+private const val TAB_SESSION = "android.support.customtabs.extra.SESSION"
+private const val TAB_COLORS = "androidx.browser.customtabs.extra.COLOR_SCHEME"
+private const val TAB_DARK = 2
+
 /** The Strava row's line on the You page. */
 @Composable
 @ReadOnlyComposable
 internal fun stravaLine(link: Link): String =
     if (link == Link.Loading) "" else stringResource(if (link == Link.On) R.string.strava_connected else R.string.strava_not_connected)
 
-/** The Strava page over [strava]: it opens Strava's pages in the browser, or in Strava's app where that is installed. */
+/**
+ * The Strava page over [strava]. Strava's website opens in the browser, so what the person fills in there stays while they
+ * come back to copy the next value. Its sign-in opens over the app ([openPage]).
+ */
 @Composable
 internal fun StravaPageHost(strava: StravaIntegration, autoSend: AutoSend, contentPadding: PaddingValues, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -84,14 +93,22 @@ internal fun StravaPageHost(strava: StravaIntegration, autoSend: AutoSend, conte
         onCopy = { label, text ->
             context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(label, text))
         },
-        onConnect = { id, secret -> scope.launch { strava.begin(id, secret)?.let { openPage(context, it) } } },
+        onConnect = { id, secret -> scope.launch { strava.begin(id, secret)?.let { openPage(context, it, inApp = true) } } },
         onDisconnect = strava::disconnect,
         onBack = onBack,
     )
 }
 
-private fun openPage(context: Context, url: String) {
-    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
+/**
+ * Opens [url] in the browser. [inApp] has the browser show it in a tab over the app, which closes when the sign-in comes
+ * back, unless Strava's own app is there to ask. Not in a web view: Google doesn't sign in there, and the app could read
+ * the password.
+ */
+private fun openPage(context: Context, url: String, inApp: Boolean = false) {
+    val open = Intent(Intent.ACTION_VIEW, url.toUri())
+    // What makes it a custom tab, even without a session. A browser that has none opens the page as usual.
+    if (inApp) open.putExtras(Bundle().apply { putBinder(TAB_SESSION, null) }).putExtra(TAB_COLORS, TAB_DARK)
+    runCatching { context.startActivity(open) }
         .onFailure { Toast.makeText(context, R.string.strava_no_browser, Toast.LENGTH_LONG).show() }
 }
 

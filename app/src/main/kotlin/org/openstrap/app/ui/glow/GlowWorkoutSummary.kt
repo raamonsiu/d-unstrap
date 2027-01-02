@@ -121,7 +121,7 @@ fun GlowWorkoutSummaryScreen(
     celebrations: Celebrations? = null,
     /** Names a free training; blank takes the name away. */
     onName: (String) -> Unit = {},
-    /** The platforms a phone workout can go to. */
+    /** The platforms it can still go to. */
     sendTo: FixedList<SendTarget> = FixedList(),
 ) {
     val a = summary?.analysis
@@ -208,7 +208,7 @@ fun GlowWorkoutSummaryScreen(
             onTitle = if (a?.canName == true) ({ naming = true }) else null,
             titleIcon = AppIcons.PencilEdit, titleLabel = stringResource(R.string.glow_name_title),
             trailing = trim?.let { t ->
-                { WorkoutMenu(stringResource(R.string.glow_workout_delete_phone), onDelete, onTrim = t.open) }
+                { WorkoutMenu(stringResource(R.string.glow_workout_delete_phone), onDelete, onTrim = t.open, sendTo = sendTo) }
             },
         )
         if (summary == null || a == null || trim == null) {

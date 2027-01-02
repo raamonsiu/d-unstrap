@@ -4,20 +4,18 @@
   Buttons: about 20 characters.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- A button on a workout's page that sends the workout to another service. -->
+    <!-- In the menu of a workout's page, and on a button there after it failed. It sends the workout to another service. -->
     <string name="send_to">Send to <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
-    <!-- The same button while the workout is queued or on its way. -->
+    <!-- A button on the workout's page while a workout the person sent is on its way. It can't be pressed. -->
     <string name="send_waiting">Sending to <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
     <!-- Under that button. -->
     <string name="send_waiting_note">The workout goes to <xliff:g id="platform" example="Strava">%1$s</xliff:g> as soon as it can be reached.</string>
-    <!-- The button once the workout is there. It opens the workout on that service. Strava asks for the words "View on Strava". -->
-    <string name="send_view">View on <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
+    <!-- A toast, once a workout the person sent is there. -->
+    <string name="send_done">Sent to <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
     <!-- Under the button, after the service read the workout and turned it down. -->
     <string name="send_rejected"><xliff:g id="platform" example="Strava">%1$s</xliff:g> didn\'t accept this workout.</string>
     <!-- Under the button, after trying for hours. -->
     <string name="send_unavailable">The workout couldn\'t be sent to <xliff:g id="platform" example="Strava">%1$s</xliff:g>. Try again later.</string>
     <!-- Under the button, when the app is no longer connected to the service. "You" is the app's page with the settings. -->
     <string name="send_signed_out">unstrap isn\'t connected to <xliff:g id="platform" example="Strava">%1$s</xliff:g>. Connect it again on the You page.</string>
-    <!-- A toast when no app on the phone opens web pages. -->
-    <string name="send_no_browser">No app here can open this page.</string>
 </resources>

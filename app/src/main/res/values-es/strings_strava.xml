@@ -20,7 +20,7 @@
     <string name="strava_connecting">Conectando</string>
     <string name="strava_account">Cuenta de Strava</string>
     <string name="strava_connected_note">Compatible con Strava. unstrap no es de Strava ni cuenta con su respaldo.</string>
-    <string name="strava_send_note">Para enviar un entrenamiento, ábrelo y usa Enviar a Strava. Quién puede verlo allí depende de tus ajustes de Strava.</string>
+    <string name="strava_send_note">Para enviar un entrenamiento, ábrelo y usa Enviar a Strava en su menú. Quién puede verlo allí depende de tus ajustes de Strava.</string>
     <string name="strava_auto">Enviar automáticamente</string>
     <string name="strava_auto_phone">Entrenamientos que grabas</string>
     <string name="strava_auto_strap">Entrenamientos que detecta la banda</string>

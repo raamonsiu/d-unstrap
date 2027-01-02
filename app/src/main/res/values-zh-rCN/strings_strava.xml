@@ -20,7 +20,7 @@
     <string name="strava_connecting">正在连接</string>
     <string name="strava_account">Strava 账号</string>
     <string name="strava_connected_note">与 Strava 兼容。unstrap 并非由 Strava 制作或认可。</string>
-    <string name="strava_send_note">要发送训练，请打开该训练并使用“发送到 Strava”。谁能看到它取决于你的 Strava 设置。</string>
+    <string name="strava_send_note">要发送训练，请打开该训练，并在其菜单中选择“发送到 Strava”。谁能看到它取决于你的 Strava 设置。</string>
     <string name="strava_auto">自动发送</string>
     <string name="strava_auto_phone">你记录的训练</string>
     <string name="strava_auto_strap">手环检测到的训练</string>

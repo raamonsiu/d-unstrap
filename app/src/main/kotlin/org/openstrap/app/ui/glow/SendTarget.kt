@@ -16,52 +16,45 @@ import org.openstrap.app.integrations.Sending
 import org.openstrap.app.ui.theme.AppIcons
 import org.openstrap.app.ui.theme.Space
 
-/** A platform a workout can go to, by its name [title], and how far the workout has got ([sending], null for not sent). */
+/**
+ * A platform, by its name [title], that a workout isn't on yet: [sending] is null for not sent, and otherwise what came
+ * of sending it. One that is there, or goes by itself, needs nothing from the person and is no target.
+ */
 @Immutable
 class SendTarget(
     @get:StringRes val title: Int,
     val sending: Sending?,
     val onSend: () -> Unit,
-    /** Opens the workout's page there. */
-    val onView: (page: String) -> Unit,
 )
 
-/**
- * A workout's ways out to other platforms, a button each: send it, then see it there. Under the button, what it is
- * waiting for or why it didn't go. Nothing without [targets].
- */
+/** Those a workout's page says something about. The others are only in its menu ([WorkoutMenu]), however many they are. */
+internal fun FixedList<SendTarget>.underway() = filter { it.sending != null }
+
+/** What the person sent and is still on its way, or what didn't get there and why, with a button to send it again. */
 @Composable
 internal fun SendWorkout(targets: FixedList<SendTarget>, modifier: Modifier = Modifier) {
-    if (targets.isEmpty()) return
+    val shown = targets.underway()
+    if (shown.isEmpty()) return
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.S12)) {
-        targets.forEach { Target(it) }
+        shown.forEach { Target(it) }
     }
 }
 
 @Composable
 private fun Target(target: SendTarget) {
     val name = stringResource(target.title)
-    val sending = target.sending
-    val note = when (sending) {
-        is Sending.Waiting -> R.string.send_waiting_note
-        is Sending.Failed -> when (sending.problem) {
-            SendProblem.SignedOut -> R.string.send_signed_out
-            SendProblem.Rejected -> R.string.send_rejected
-            SendProblem.Unavailable -> R.string.send_unavailable
-        }
-        is Sending.Sent, null -> null
+    val problem = (target.sending as? Sending.Failed)?.problem
+    val note = when (problem) {
+        null -> R.string.send_waiting_note
+        SendProblem.SignedOut -> R.string.send_signed_out
+        SendProblem.Rejected -> R.string.send_rejected
+        SendProblem.Unavailable -> R.string.send_unavailable
     }
     Column(verticalArrangement = Arrangement.spacedBy(Space.S8)) {
-        when (sending) {
-            is Sending.Sent ->
-                HaloButton(stringResource(R.string.send_view, name), { target.onView(sending.page) }, Modifier.fillMaxWidth())
-            is Sending.Waiting -> HaloButton(
-                stringResource(R.string.send_waiting, name), {}, Modifier.fillMaxWidth(), icon = AppIcons.UploadSimple, enabled = false,
-            )
-            is Sending.Failed, null -> HaloButton(
-                stringResource(R.string.send_to, name), target.onSend, Modifier.fillMaxWidth(), icon = AppIcons.UploadSimple,
-            )
-        }
-        if (note != null) HaloNote(stringResource(note, name), Modifier.padding(horizontal = Space.S4), variant = NoteVariant.Footnote)
+        HaloButton(
+            stringResource(if (problem == null) R.string.send_waiting else R.string.send_to, name), target.onSend,
+            Modifier.fillMaxWidth(), icon = AppIcons.UploadSimple, enabled = problem != null,
+        )
+        HaloNote(stringResource(note, name), Modifier.padding(horizontal = Space.S4), variant = NoteVariant.Footnote)
     }
 }

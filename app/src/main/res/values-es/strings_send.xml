@@ -3,9 +3,8 @@
     <string name="send_to">Enviar a <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
     <string name="send_waiting">Enviando a <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
     <string name="send_waiting_note">El entrenamiento irá a <xliff:g id="platform" example="Strava">%1$s</xliff:g> en cuanto se pueda conectar.</string>
-    <string name="send_view">Ver en <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
+    <string name="send_done">Enviado a <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
     <string name="send_rejected"><xliff:g id="platform" example="Strava">%1$s</xliff:g> no ha aceptado este entrenamiento.</string>
     <string name="send_unavailable">No se pudo enviar el entrenamiento a <xliff:g id="platform" example="Strava">%1$s</xliff:g>. Inténtalo más tarde.</string>
     <string name="send_signed_out">unstrap no está conectado a <xliff:g id="platform" example="Strava">%1$s</xliff:g>. Conéctalo de nuevo en la página Tú.</string>
-    <string name="send_no_browser">Ninguna app de este teléfono puede abrir esta página.</string>
 </resources>
