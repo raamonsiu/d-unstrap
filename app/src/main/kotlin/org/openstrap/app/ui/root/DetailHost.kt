@@ -3,6 +3,7 @@
 
 package org.openstrap.app.ui.root
 
+import org.openstrap.app.ui.components.FixedList
 import org.openstrap.app.ui.glow.HaloPageHeader
 import org.openstrap.app.ui.glow.HaloPageList
 import org.openstrap.app.ui.glow.PageVariant
@@ -43,6 +44,7 @@ import org.openstrap.app.ui.glow.GlowWorkoutsScreen
 import org.openstrap.app.ui.glow.DetailDay
 import org.openstrap.app.ui.glow.LocalDetailDay
 import org.openstrap.app.ui.glow.GlowType
+import org.openstrap.app.ui.glow.SendTarget
 import org.openstrap.app.ui.glow.SleepEditing
 import org.openstrap.app.ui.glow.WeekDetail
 import org.openstrap.app.ui.theme.Ink
@@ -120,6 +122,7 @@ internal fun DetailHost(
                 recovery = shown.recovery, days = container.days,
                 // Its day's Calories: the day shown moves to it, as a strip pick does.
                 onOpenDay = { d -> dayVm.select(d); push(Detail.OfScore(Score.Calories)) },
+                sendTo = sendTargets(container, detail.start),
             )
         }
         Detail.AllWorkouts -> GlowWorkoutsScreen(workouts, padding, onOpen = { push(Detail.Workout(it)) }, onBack = pop)
@@ -161,6 +164,7 @@ private fun WorkoutDetail(
     recovery: RecoveryResult?,
     days: DayRepository,
     onOpenDay: (LocalDate) -> Unit,
+    sendTo: FixedList<SendTarget>,
 ) {
     val workouts by workoutsVm.workouts.collectAsStateWithLifecycle()
     // OpenStrap's own recordings also get their summary (route, laps, sets, the recording for trim) and are deleted
@@ -183,5 +187,6 @@ private fun WorkoutDetail(
         onTrim = { from, to -> start?.let { session.trim(it, from, to) } }, onUndoTrim = { start?.let(session::undoTrim) },
         onName = { name -> start?.let { session.rename(it, name) } },
         bmrPerMinute = bmrPerMinute, dayActiveKcal = dayActive, onOpenDay = date?.let { d -> { onOpenDay(d) } },
+        sendTo = sendTo,
     )
 }

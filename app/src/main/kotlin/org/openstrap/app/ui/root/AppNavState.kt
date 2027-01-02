@@ -46,6 +46,7 @@ enum class Page(
     Weight(PageRowKeys.WEIGHT),
     HeartZones(PageRowKeys.HEART_ZONES),
     HealthConnect(PageRowKeys.HEALTH_CONNECT),
+    Strava(PageRowKeys.STRAVA),
     Backup(PageRowKeys.BACKUP),
     DeletedSleep(PageRowKeys.DELETED_SLEEP),
     Updates(PageRowKeys.UPDATES),

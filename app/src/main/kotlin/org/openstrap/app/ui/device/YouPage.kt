@@ -127,6 +127,9 @@ fun YouPage(
     /** Whether Health Connect is there or can be installed, for the row's stopped wording. */
     healthConnectAvailability: HcAvailability,
     onHealthConnect: () -> Unit,
+    /** Whether Strava is connected, said on its row; the row opens the Strava page. */
+    strava: org.openstrap.app.integrations.Link,
+    onStrava: () -> Unit,
     /** Automatic backup, said on its row; the row opens the Backup page. */
     backup: BackupState,
     onBackup: () -> Unit,
@@ -190,6 +193,10 @@ fun YouPage(
                     healthConnectSummary(healthConnectAuto, now, zone, availability = healthConnectAvailability), onClick = onHealthConnect,
                     below = true, divider = false,
                     icon = AppIcons.Heartbeat, selected = selected == PageRowKeys.HEALTH_CONNECT,
+                )
+                NavRow(
+                    stringResource(R.string.strava_title), stravaLine(strava), onClick = onStrava, below = true,
+                    icon = AppIcons.UploadSimple, selected = selected == PageRowKeys.STRAVA,
                 )
                 NavRow(
                     stringResource(R.string.you_row_backup), BackupCopy.summary(backup, now, zone), onClick = onBackup, below = true,

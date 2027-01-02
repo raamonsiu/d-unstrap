@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="strava_title">Strava</string>
+    <string name="strava_connected">已连接</string>
+    <string name="strava_not_connected">未连接</string>
+    <string name="strava_intro">要把训练发送到 Strava，你需要在那里创建一个自己的应用。只需在其网站上创建一次，并且需要 Strava 订阅。</string>
+    <string name="strava_step_app">1. 在 Strava 上创建应用</string>
+    <string name="strava_step_app_note">将这些内容复制到 Strava 的表单中，其余各项可自行填写。</string>
+    <string name="strava_open">打开 Strava 网站</string>
+    <string name="strava_copy">复制</string>
+    <string name="strava_form_name">Application Name</string>
+    <string name="strava_form_name_value">我的 unstrap</string>
+    <string name="strava_form_website">Website</string>
+    <string name="strava_form_domain">Authorization Callback Domain</string>
+    <string name="strava_step_keys">2. 在此填写密钥</string>
+    <string name="strava_client_id">Client ID</string>
+    <string name="strava_client_secret">Client Secret</string>
+    <string name="strava_step_keys_note">Strava 会请你允许上传。密钥会加密保存在这台手机上，不会包含在备份中。</string>
+    <string name="strava_connect">连接</string>
+    <string name="strava_connecting">正在连接</string>
+    <string name="strava_account">Strava 账号</string>
+    <string name="strava_connected_note">与 Strava 兼容。unstrap 并非由 Strava 制作或认可。</string>
+    <string name="strava_send_note">要发送训练，请打开该训练并使用“发送到 Strava”。谁能看到它取决于你的 Strava 设置。</string>
+    <string name="strava_auto">自动发送</string>
+    <string name="strava_auto_phone">你记录的训练</string>
+    <string name="strava_auto_strap">手环检测到的训练</string>
+    <string name="strava_auto_note">新训练会在结束后 15 分钟到 3 小时之间发送到 Strava。在此之前你仍可裁剪。</string>
+    <string name="strava_disconnect">断开连接</string>
+    <string name="strava_disconnecting">正在断开连接</string>
+    <string name="strava_disconnect_title">断开 Strava 连接？</string>
+    <string name="strava_disconnect_text">密钥将从这台手机上删除。已在 Strava 上的内容会保留。</string>
+    <string name="strava_set_weight"><xliff:g id="reps" example="10">%1$d</xliff:g> × <xliff:g id="weight" example="62.5">%2$s</xliff:g> 公斤</string>
+    <string name="strava_set_reps">× <xliff:g id="reps" example="10">%1$d</xliff:g></string>
+    <string name="strava_no_browser">这台手机上没有可打开 Strava 网站的应用。</string>
+    <string name="strava_denied">未在 Strava 上允许</string>
+    <string name="strava_denied_note">请重新连接并允许。</string>
+    <string name="strava_no_upload">未允许上传</string>
+    <string name="strava_no_upload_note">请重新连接，并保留上传权限。</string>
+    <string name="strava_wrong_keys">Strava 不接受密钥</string>
+    <string name="strava_wrong_keys_note">请检查两项密钥后重新连接。</string>
+    <string name="strava_refused">Strava 拒绝了此账号</string>
+    <string name="strava_refused_note">请使用创建该应用的账号。</string>
+    <string name="strava_offline">无法连接 Strava</string>
+    <string name="strava_offline_note">请检查网络后重新连接。</string>
+    <string name="strava_failed">无法连接</string>
+    <string name="strava_failed_note">请稍后再试。</string>
+    <string name="strava_still_allowed">仅在这台手机上断开</string>
+    <string name="strava_still_allowed_note">请在 Strava 的“我的应用”中也将其移除。</string>
+</resources>

@@ -92,13 +92,15 @@ fun GlowWorkoutDetailScreen(
     onOpenDay: (() -> Unit)? = null,
     /** Names a free training; blank takes the name away. */
     onName: (String) -> Unit = {},
+    /** The platforms it can go to. */
+    sendTo: FixedList<SendTarget> = FixedList(),
 ) {
     BackHandler(onBack = onBack)
     // A workout recorded on the phone opens as its summary did, per kind (workouts spec 2.8), with a back arrow.
     if (a?.fromPhone == true && summary != null) {
         PastSummary(
             summary, workouts, contentPadding, onBack, onDelete, onTrim, onUndoTrim, dayActiveKcal, onOpenDay,
-            foundTag = !a.startedByYou, onName = onName,
+            foundTag = !a.startedByYou, onName = onName, sendTo = sendTo,
         )
         return
     }
@@ -159,6 +161,7 @@ fun GlowWorkoutDetailScreen(
             val drop = WorkoutDetailCopy.dropLine(shown.recovery60, shown.recoveryIsMeaningful, usualDrop)
             val loadShown = w.trainingLoad != null || (shown.recoveryMinutes ?: 0) > 0 || drop != null
             if (loadShown) item { WorkoutLoadCard(shown, usual, drop = drop, onInfo = { info = true }) }
+            if (sendTo.isNotEmpty()) item { SendWorkout(sendTo) }
         }
     }
     if (info && shown != null) EffectInfo(shown, usual, emptyList(), false, onDismiss = { info = false })
@@ -183,6 +186,7 @@ private fun PastSummary(
     onOpenDay: (() -> Unit)?,
     foundTag: Boolean,
     onName: (String) -> Unit,
+    sendTo: FixedList<SendTarget>,
 ) {
     val a = summary.analysis
     val w = a.workout
@@ -264,6 +268,7 @@ private fun PastSummary(
                         WorkoutLoadCard(a, usual, drop = drop, onInfo = { info = true })
                     }
                     if (family != Workouts.Family.Distance && family != Workouts.Family.Strength) SplitsList(summary, liveRoute = emptyList())
+                    SendWorkout(sendTo)
                 }
             }
         }

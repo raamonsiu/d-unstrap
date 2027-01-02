@@ -14,6 +14,7 @@ internal object PageRowKeys {
     const val APPEARANCE = "Appearance"
     const val APP_SHORTCUTS = "App icon shortcuts"
     const val HEALTH_CONNECT = "Health Connect"
+    const val STRAVA = "Strava"
     const val BACKUP = "Backup"
     const val DELETED_SLEEP = "Deleted sleep"
     const val UPDATES = "Updates"

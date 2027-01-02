@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="send_to">发送到 <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
+    <string name="send_waiting">正在发送到 <xliff:g id="platform" example="Strava">%1$s</xliff:g></string>
+    <string name="send_waiting_note">能连接到 <xliff:g id="platform" example="Strava">%1$s</xliff:g> 后，训练会立即发送。</string>
+    <string name="send_view">在 <xliff:g id="platform" example="Strava">%1$s</xliff:g> 上查看</string>
+    <string name="send_rejected"><xliff:g id="platform" example="Strava">%1$s</xliff:g> 未接受此训练。</string>
+    <string name="send_unavailable">无法将训练发送到 <xliff:g id="platform" example="Strava">%1$s</xliff:g>，请稍后再试。</string>
+    <string name="send_signed_out">unstrap 未连接 <xliff:g id="platform" example="Strava">%1$s</xliff:g>，请在“我”页面重新连接。</string>
+    <string name="send_no_browser">这台手机上没有可打开此页面的应用。</string>
+</resources>

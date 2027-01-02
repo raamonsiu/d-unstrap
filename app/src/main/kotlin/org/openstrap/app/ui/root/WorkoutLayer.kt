@@ -34,6 +34,7 @@ import dev.chrisbanes.haze.hazeSource
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.flow.emptyFlow
+import org.openstrap.app.ui.components.FixedList
 import org.openstrap.app.AppContainer
 import org.openstrap.app.data.SportSettings
 import org.openstrap.app.data.WorkoutPlan
@@ -208,7 +209,7 @@ internal fun BoxScope.WorkoutLayer(
             },
             capsuleHidden = capsuleHidden,
         )
-        is WorkoutState.Ended -> Box(full) { WorkoutSummary(container.workout, state, workoutsVm, rootVm, padding) }
+        is WorkoutState.Ended -> Box(full) { WorkoutSummary(container, state, workoutsVm, rootVm, padding) }
         else -> Unit
     }
     // The ready screen comes and goes like any other screen, and a workout starting replaces it at once.
@@ -306,12 +307,13 @@ private fun LiveWorkout(
 
 @Composable
 private fun WorkoutSummary(
-    session: WorkoutSession,
+    container: AppContainer,
     state: WorkoutState.Ended,
     workoutsVm: WorkoutsViewModel,
     rootVm: AppRootViewModel,
     padding: PaddingValues,
 ) {
+    val session = container.workout
     // A debug preview of a stored workout writes nothing just by opening, so no effect is worked out for it.
     val summary by remember(state) { workoutsVm.phoneSummary(state.start, backfill = !state.preview) }.collectAsStateWithLifecycle(null)
     val calmDown by session.calmDown.collectAsStateWithLifecycle()
@@ -331,6 +333,7 @@ private fun WorkoutSummary(
         onDone = session::dismissSummary, onDelete = { session.discard(state.start) },
         onTrim = { from, to -> session.trim(state.start, from, to) }, onUndoTrim = { session.undoTrim(state.start) },
         onName = { session.rename(state.start, it) },
+        sendTo = if (state.preview) FixedList() else sendTargets(container, state.start),
         rewards = rewards.takeIf { !state.preview },
         celebrations = Celebrations(
             celebrations.goalMoment, celebrations.weeklyRecap, celebrations.momentWeek,
